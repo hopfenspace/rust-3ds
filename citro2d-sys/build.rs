@@ -64,7 +64,7 @@ fn main() {
         .prepend_enum_name(false)
         .fit_macro_constants(true)
         .raw_line("use ctru_sys::*;")
-        .raw_line("use citro3d_sys::*;")
+        .raw_line("pub use citro3d_sys::*;")
         .raw_line("use libc::FILE;")
         .must_use_type("Result")
         .blocklist_type("u(8|16|32|64)")
