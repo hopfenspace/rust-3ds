@@ -80,6 +80,41 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9330f8b2ff13f34540b44e946ef35111825727b38d33286ef986142615121801"
 
 [[package]]
+name = "citro2d"
+version = "0.1.0"
+dependencies = [
+ "citro2d-sys",
+ "citro3d-sys",
+ "ctru-sys",
+]
+
+[[package]]
+name = "citro2d-sys"
+version = "0.1.0"
+dependencies = [
+ "bindgen",
+ "cc",
+ "citro3d-sys",
+ "ctru-sys",
+ "doxygen-rs",
+ "libc",
+ "prettyplease",
+ "syn",
+]
+
+[[package]]
+name = "citro3d-sys"
+version = "0.1.0"
+source = "git+https://github.com/rust3ds/citro3d-rs.git#b77bd0ac0fde191a117d1378e9572b6251ad54e6"
+dependencies = [
+ "bindgen",
+ "cc",
+ "ctru-sys",
+ "doxygen-rs",
+ "libc",
+]
+
+[[package]]
 name = "clang-sys"
 version = "1.8.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"

@@ -1,3 +1,10 @@
+[workspace]
+members = [
+    ".",
+    "citro2d",
+    "citro2d-sys",
+]
+
 [package]
 name = "test-3ds"
 version = "0.1.0"
