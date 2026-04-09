@@ -6,12 +6,10 @@ links = "citro2d"
 
 [dependencies]
 libc = "0.2.175"
-ctru-sys = { git = "https://github.com/rust3ds/ctru-rs.git" }
-citro3d-sys = { git = "https://github.com/rust3ds/citro3d-rs.git" }
+ctru-sys = { workspace = true }
+citro3d-sys = { workspace = true }
 
 [build-dependencies]
 bindgen = { version = "0.72", features = ["experimental"] }
 cc = "1.0"
 doxygen-rs = "0.4.2"
-syn = "~2"
-prettyplease = "~0.2"

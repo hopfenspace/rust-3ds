@@ -1,12 +1,12 @@
 //! This build script generates bindings from `citro2d` on the fly at compilation
 //! time into `OUT_DIR`, from which they can be included into `lib.rs`.
 
+use std::env;
 use std::iter::FromIterator;
 use std::path::{Path, PathBuf};
-use std::{env, fs};
 
 use bindgen::callbacks::{DeriveTrait, ImplementsTrait, ParseCallbacks};
-use bindgen::{Builder, RustTarget};
+use bindgen::{Builder, Formatter, RustTarget};
 
 fn main() {
     let devkitpro = env::var("DEVKITPRO").expect("DEVKITPRO not set in environment");
@@ -98,6 +98,7 @@ fn main() {
             "-fshort-enums",
         ])
         .parse_callbacks(Box::new(CustomCallbacks))
+        .formatter(Formatter::Prettyplease)
         .generate()
         .expect("Unable to generate bindings");
 
@@ -121,13 +122,6 @@ fn main() {
         .flag("-mtp=soft")
         .flag("-Wno-deprecated-declarations")
         .compile(static_fns_path.to_str().unwrap());
-
-    let code = syn::parse_file(
-        &fs::read_to_string(out_dir.join("bindings.rs")).expect("Failed to re-read output"),
-    )
-    .expect("Failed to parse output");
-    fs::write(out_dir.join("bindings.rs"), prettyplease::unparse(&code))
-        .expect("Failed to write bindings");
 }
 
 /// Custom callback struct to allow us to mark some "known good types" as

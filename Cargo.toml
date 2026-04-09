@@ -3,7 +3,15 @@ members = [
     ".",
     "citro2d",
     "citro2d-sys",
+    "citro3d-sys",
 ]
+
+[workspace.dependencies]
+ctru-rs = { git = "https://github.com/rust3ds/ctru-rs" }
+ctru-sys = { git = "https://github.com/rust3ds/ctru-rs" }
+citro2d = { path = "./citro2d" }
+citro2d-sys = { path = "./citro2d-sys" }
+citro3d-sys = { path = "./citro3d-sys" }
 
 [package]
 name = "test-3ds"
@@ -11,9 +19,9 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-ctru-rs = { git = "https://github.com/rust3ds/ctru-rs" }
-citro2d = { path = "./citro2d" }
-citro2d-sys = { path = "./citro2d-sys" }
+ctru-rs = { workspace = true }
+citro2d = { workspace = true }
+citro2d-sys = { workspace = true }
 
 [package.metadata.cargo-3ds]
 romfs_dir = "romfs"

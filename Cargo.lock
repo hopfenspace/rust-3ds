@@ -100,20 +100,18 @@ dependencies = [
  "ctru-sys",
  "doxygen-rs",
  "libc",
- "prettyplease",
- "syn",
 ]
 
 [[package]]
 name = "citro3d-sys"
 version = "0.1.0"
-source = "git+https://github.com/rust3ds/citro3d-rs.git#b77bd0ac0fde191a117d1378e9572b6251ad54e6"
 dependencies = [
  "bindgen",
  "cc",
  "ctru-sys",
  "doxygen-rs",
  "libc",
+ "shim-3ds",
 ]
 
 [[package]]
