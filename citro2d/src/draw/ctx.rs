@@ -1,9 +1,12 @@
+use std::ptr;
+
+use citro2d_sys::*;
+
 use crate::color::Rgba;
 use crate::draw;
-use crate::draw::{Drawable, check};
+use crate::draw::Drawable;
+use crate::draw::check;
 use crate::image::Image;
-use citro2d_sys::*;
-use std::ptr;
 
 pub struct Ctx {
     _private: (),

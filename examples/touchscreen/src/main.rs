@@ -1,7 +1,8 @@
+use std::panic::set_hook;
+
 use citro2d::C2d;
 use citro2d::color::Rgba;
 use ctru::prelude::*;
-use std::panic::set_hook;
 
 fn main() {
     set_hook(Box::new(|info| {

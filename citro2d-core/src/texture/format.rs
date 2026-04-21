@@ -114,8 +114,9 @@ const _: () = {
 
 #[cfg(feature = "ctru-sys")]
 mod ctru_comp_test {
-    use super::TexFormat;
     use ctru_sys::GPU_TEXCOLOR;
+
+    use super::TexFormat;
 
     const _: () = assert!(TexFormat::Rgba8 as GPU_TEXCOLOR == ctru_sys::GPU_RGBA8);
     const _: () = assert!(TexFormat::Rgb8 as GPU_TEXCOLOR == ctru_sys::GPU_RGB8);

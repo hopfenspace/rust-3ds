@@ -1,7 +1,8 @@
+use thiserror::Error;
+
 pub use self::ctx::*;
 pub use self::drawable::*;
 pub use self::primitives::*;
-use thiserror::Error;
 
 mod ctx;
 mod drawable;

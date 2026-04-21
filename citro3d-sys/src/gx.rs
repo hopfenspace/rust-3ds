@@ -1,7 +1,8 @@
 //! Helper functions based on `<3ds/gpu/gx.h>`. Bindgen doesn't work on these
 //! function-like macros so we just reimplement them as `#[inline]` here.
 
-use ctru_sys::{GX_TRANSFER_FORMAT, GX_TRANSFER_SCALE};
+use ctru_sys::GX_TRANSFER_FORMAT;
+use ctru_sys::GX_TRANSFER_SCALE;
 
 #[inline]
 pub const fn GX_TRANSFER_FLIP_VERT(flip: bool) -> u32 {

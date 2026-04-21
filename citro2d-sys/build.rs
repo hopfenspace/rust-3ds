@@ -3,10 +3,15 @@
 
 use std::env;
 use std::iter::FromIterator;
-use std::path::{Path, PathBuf};
+use std::path::Path;
+use std::path::PathBuf;
 
-use bindgen::callbacks::{DeriveTrait, ImplementsTrait, ParseCallbacks};
-use bindgen::{Builder, Formatter, RustTarget};
+use bindgen::Builder;
+use bindgen::Formatter;
+use bindgen::RustTarget;
+use bindgen::callbacks::DeriveTrait;
+use bindgen::callbacks::ImplementsTrait;
+use bindgen::callbacks::ParseCallbacks;
 
 fn main() {
     let devkitpro = env::var("DEVKITPRO").expect("DEVKITPRO not set in environment");

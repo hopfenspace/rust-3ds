@@ -1,9 +1,10 @@
+use std::fs;
+use std::panic::set_hook;
+
 use citro2d::C2d;
 use citro2d::image::Image;
 use ctru::prelude::*;
 use ctru::services::romfs::RomFS;
-use std::fs;
-use std::panic::set_hook;
 
 fn main() {
     set_hook(Box::new(|info| {

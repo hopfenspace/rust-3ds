@@ -1,7 +1,8 @@
-use crate::texture::Texture;
 use citro2d_core::texture::TexFormat;
 use citro2d_core::texture::TexSize;
 use citro2d_sys::*;
+
+use crate::texture::Texture;
 
 pub struct Image {
     pub(crate) texture: Texture,

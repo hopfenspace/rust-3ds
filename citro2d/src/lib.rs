@@ -5,12 +5,15 @@ pub mod draw;
 pub mod image;
 pub mod texture;
 
-use crate::color::Rgba;
+use std::cell::RefMut;
+use std::sync::atomic::AtomicBool;
+use std::sync::atomic::Ordering;
+
 use citro2d_sys::*;
 use ctru::services::gfx::Screen;
-use std::cell::RefMut;
-use std::sync::atomic::{AtomicBool, Ordering};
 use thiserror::Error;
+
+use crate::color::Rgba;
 
 pub struct C2d {
     _private: (),

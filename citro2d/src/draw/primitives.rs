@@ -1,6 +1,9 @@
-use crate::color::Rgba;
-use crate::draw::{Ctx, Drawable, check};
 use citro2d_sys::*;
+
+use crate::color::Rgba;
+use crate::draw::Ctx;
+use crate::draw::Drawable;
+use crate::draw::check;
 
 /// A filled triangle
 pub struct Triangle {

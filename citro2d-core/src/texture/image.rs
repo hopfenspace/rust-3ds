@@ -1,10 +1,14 @@
 //! Write [`image`] types to texture buffers
 
-use crate::texture::{TexFormat, TexSize, buffer_index};
+use std::mem::MaybeUninit;
+
 use image::GenericImageView;
 use image::Rgb;
 use image::Rgba;
-use std::mem::MaybeUninit;
+
+use crate::texture::TexFormat;
+use crate::texture::TexSize;
+use crate::texture::buffer_index;
 
 /// Copies an image (of supported pixel type) to a texture buffer.
 pub fn copy_image_to_buffer<I>(image: I, buffer: &mut [MaybeUninit<u8>], buffer_width: TexSize)

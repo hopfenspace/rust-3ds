@@ -1,8 +1,11 @@
-use citro2d_core::texture::{TexFormat, TexSize};
+use std::mem::MaybeUninit;
+use std::ptr;
+use std::slice;
+
+use citro2d_core::texture::TexFormat;
+use citro2d_core::texture::TexSize;
 use citro2d_sys::*;
 use ctru_sys::*;
-use std::mem::MaybeUninit;
-use std::{ptr, slice};
 
 pub struct Texture {
     /// `Some` until `Drop`
