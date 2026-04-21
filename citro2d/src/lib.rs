@@ -2,6 +2,8 @@
 
 pub mod color;
 pub mod draw;
+pub mod image;
+pub mod texture;
 
 use crate::color::Rgba;
 use citro2d_sys::*;

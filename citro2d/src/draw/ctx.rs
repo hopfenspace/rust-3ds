@@ -1,7 +1,9 @@
 use crate::color::Rgba;
 use crate::draw;
 use crate::draw::{Drawable, check};
-use citro2d_sys::{C2D_DrawCircleSolid, C2D_DrawLine, C2D_DrawRectSolid};
+use crate::image::Image;
+use citro2d_sys::*;
+use std::ptr;
 
 pub struct Ctx {
     _private: (),
@@ -45,5 +47,22 @@ impl Ctx {
 
     pub fn circle(&mut self, x: f32, y: f32, radius: f32, color: Rgba) -> draw::Result {
         unsafe { check(C2D_DrawCircleSolid(x, y, 0., radius, color.to_raw())) }
+    }
+
+    pub fn image(&mut self, image: &mut Image, x: f32, y: f32) -> draw::Result {
+        const SCALE_X: f32 = 1.;
+        const SCALE_Y: f32 = 1.;
+        let params = C2D_DrawParams {
+            pos: C2D_DrawParams__bindgen_ty_1 {
+                x,
+                y,
+                w: SCALE_X * image.sub_tex.width as f32,
+                h: SCALE_Y * image.sub_tex.height as f32,
+            },
+            center: C2D_DrawParams__bindgen_ty_2 { x: 0., y: 0. },
+            depth: 0.,
+            angle: 0.,
+        };
+        unsafe { check(C2D_DrawImage(image.as_raw(), &params as _, ptr::null())) }
     }
 }

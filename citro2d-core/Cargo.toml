@@ -1,0 +1,12 @@
+[package]
+name = "citro2d-core"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+ctru-sys = ["dep:ctru-sys"]
+image = ["dep:image"]
+
+[dependencies]
+ctru-sys = { workspace = true, optional = true }
+image = { workspace = true, optional = true }
