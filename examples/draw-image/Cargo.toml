@@ -1,0 +1,12 @@
+[package]
+name = "draw-image"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ctru-rs = { workspace = true }
+citro2d = { workspace = true, features = ["image"] }
+image = { workspace = true, features = ["png"] }
+
+[package.metadata.cargo-3ds]
+romfs_dir = "romfs"
