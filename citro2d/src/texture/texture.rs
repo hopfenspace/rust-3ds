@@ -1,12 +1,23 @@
+use std::fmt;
 use std::mem::MaybeUninit;
 use std::ptr;
 use std::slice;
 
 use citro2d_core::texture::TexFormat;
 use citro2d_core::texture::TexSize;
-use citro2d_sys::*;
-use ctru_sys::*;
+use citro3d_sys::C3D_Tex;
+use citro3d_sys::C3D_Tex__bindgen_ty_1;
+use citro3d_sys::C3D_Tex__bindgen_ty_2;
+use citro3d_sys::C3D_Tex__bindgen_ty_3;
+use citro3d_sys::C3D_TexDelete;
+use citro3d_sys::C3D_TexFlush;
+use citro3d_sys::C3D_TexInit;
+use citro3d_sys::C3D_TexSetFilter;
+use citro3d_sys::C3D_TexUpload;
+use ctru_sys::GPU_LINEAR;
+use ctru_sys::GPU_NEAREST;
 
+/// Pixel buffer
 pub struct Texture {
     /// `Some` until `Drop`
     ///
@@ -19,6 +30,10 @@ pub struct Texture {
 
 impl Texture {
     /// Creates a new 2d texture
+    ///
+    /// This function will only allocate the pixel buffer.
+    /// It won't clear / fill it, so it might contain random data.
+    /// Call [`Texture::copy_from`] or [`Texture::write_buffer`] to initialize it.
     pub fn new(width: TexSize, height: TexSize, format: TexFormat) -> Option<Self> {
         let mut texture = zero_c3d_tex();
 
@@ -129,6 +144,16 @@ impl Texture {
             .as_mut()
             .map(|x| x as *mut _)
             .unwrap_or(ptr::null_mut())
+    }
+}
+
+impl fmt::Debug for Texture {
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.debug_struct("Texture")
+            .field("width", &self.width)
+            .field("height", &self.height)
+            .field("format", &self.format)
+            .finish_non_exhaustive()
     }
 }
 
